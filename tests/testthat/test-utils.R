@@ -38,6 +38,9 @@ test_that('Ensure API affected package filtering operates...', {
 
   # Test ordering of columns in maintained
   expect_equal(colnames(filter_affected(example_data, name = 'dask', ecosystem = 'PyPI', version = NA)), colnames(example_data))
+
+  # Empty data.frame returns 0 rows without error
+  expect_equal(nrow(filter_affected(data.frame(), name = 'Rcpp', ecosystem = 'CRAN')), 0)
 })
 
 test_that('Can retrieve R6 class contents before running query...', {

@@ -226,6 +226,7 @@ get_rosv <- function(x, field) {
 filter_affected <- function(data, name = NULL, ecosystem = NULL, version = NULL) {
 
   if(any(is.na(name)) | any(is.na(ecosystem))) warning('Some package and/or ecosystem names were NA')
+  if(nrow(data) == 0) return(data)
 
   # Inner join on pkg and ecosystem
   colname_index <- colnames(data)

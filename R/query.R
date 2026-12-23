@@ -66,12 +66,15 @@ osv_query <- function(name = NULL, version = NULL, ecosystem = NULL, all_affecte
                                               cache = cache,
                                               ...))
 
-    # Grab IDs for all Vulns and return the more details vulns info
-    batch_vulns <- get_content(osv_vulns(batch_vulns$id, cache = cache))
+    if(nrow(batch_vulns) > 0) {
+      # Grab IDs for all Vulns and return the more details vulns info
+      batch_vulns <- get_content(osv_vulns(batch_vulns$id, cache = cache))
 
-
-    if(!all_affected) {
-      batch_vulns <- filter_affected(batch_vulns, name, ecosystem, version)
+      if(!all_affected) {
+        batch_vulns <- filter_affected(batch_vulns, name, ecosystem, version)
+      }
+    } else {
+      batch_vulns <- data.frame()
     }
 
     return(structure(batch_vulns, class = c('rosv_query', 'data.frame')))

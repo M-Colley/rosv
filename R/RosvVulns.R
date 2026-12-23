@@ -41,7 +41,8 @@ RosvVulns <- R6::R6Class('RosvVulns',
                              resps <- httr2::req_perform_sequential(self$request, on_error = 'continue', progress = progress_bool)
 
                              # Assign to main variables
-                             self$content <- httr2::resps_data(resps, function(x) list(httr2::resp_body_json(x)))
+                             content <- httr2::resps_data(resps, function(x) list(httr2::resp_body_json(x)))
+                             self$content <- if(is.null(content)) list() else content
                              self$response <- resps
                            },
 

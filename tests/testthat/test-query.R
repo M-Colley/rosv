@@ -13,3 +13,23 @@ with_mock_dir('osv_count_vul', {
     expect_equal(osv_count_vulns(rep('readxl', 2), rep('CRAN', 2), version = c('1.4.1', '2.0.0')), c(readxl = 1, readxl = 0))
   })
 })
+
+with_mock_dir('osv_query_empty', {
+  test_that("Empty osv_query results return empty rosv_query data.frame", {
+    batch_all <- osv_query(name = c('Rcpp', 'odbc'), ecosystem = rep('CRAN', 2), cache = FALSE)
+    expect_s3_class(batch_all, c('rosv_query', 'data.frame'))
+    expect_equal(nrow(batch_all), 0)
+
+    batch_filtered <- osv_query(name = c('Rcpp', 'odbc'), ecosystem = rep('CRAN', 2), all_affected = FALSE, cache = FALSE)
+    expect_s3_class(batch_filtered, c('rosv_query', 'data.frame'))
+    expect_equal(nrow(batch_filtered), 0)
+
+    single_all <- osv_query(name = 'Rcpp', ecosystem = 'CRAN', cache = FALSE)
+    expect_s3_class(single_all, c('rosv_query', 'data.frame'))
+    expect_equal(nrow(single_all), 0)
+
+    single_filtered <- osv_query(name = 'Rcpp', ecosystem = 'CRAN', all_affected = FALSE, cache = FALSE)
+    expect_s3_class(single_filtered, c('rosv_query', 'data.frame'))
+    expect_equal(nrow(single_filtered), 0)
+  })
+})

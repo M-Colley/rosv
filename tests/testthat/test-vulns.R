@@ -13,3 +13,15 @@ with_mock_dir('osv_vulns_req', {
 
   })
 })
+
+without_internet({
+  test_that("osv_vulns handles empty vuln_ids vector", {
+    empty_parsed <- osv_vulns(character(0), parse = TRUE, cache = FALSE)
+    expect_true(is_rosv(empty_parsed))
+    expect_equal(get_content(empty_parsed), data.frame())
+
+    empty_raw <- osv_vulns(character(0), parse = FALSE, cache = FALSE)
+    expect_true(is_rosv(empty_raw))
+    expect_equal(get_content(empty_raw), list())
+  })
+})
